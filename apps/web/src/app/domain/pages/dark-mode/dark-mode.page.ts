@@ -113,7 +113,7 @@ export class DarkModePage implements OnInit {
     {
       title: 'Prevent the flash of incorrect theme',
       subtitle:
-        'Add this script immediately before </head>. It runs before Angular bootstraps, reads localStorage.theme, falls back to prefers-color-scheme when the value is system or missing, and applies .dark and data-theme to the html element — so the first paint already uses the right theme.',
+        'Add this script immediately before </head>. It runs before Angular bootstraps, reads localStorage.theme, falls back to prefers-color-scheme when the value is system or missing, and applies .dark, color-scheme and data-theme to the html element — so the first paint already uses the right theme.',
       codeBlockData: THEME_SCRIPT_BLOCK,
     },
     {

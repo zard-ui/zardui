@@ -82,6 +82,7 @@ export class BlockPreviewComponent {
         if (iframeEl?.contentDocument) {
           const html = iframeEl.contentDocument.documentElement;
           html.classList.toggle('dark', isDark);
+          html.style.colorScheme = isDark ? 'dark' : 'light';
           html.setAttribute('data-theme', isDark ? 'dark' : 'light');
         }
       });
@@ -101,6 +102,7 @@ export class BlockPreviewComponent {
     const isDark = this.darkModeService.themeMode() === EDarkModes.DARK;
     const html = iframeEl.contentDocument.documentElement;
     html.classList.toggle('dark', isDark);
+    html.style.colorScheme = isDark ? 'dark' : 'light';
     html.setAttribute('data-theme', isDark ? 'dark' : 'light');
     this.iframeLoaded.set(true);
   }

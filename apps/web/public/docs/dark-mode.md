@@ -15,7 +15,7 @@ There is no theme provider to wrap your app in and no context to thread through 
 
 ### The service applies the theme
 
-Every time the preference changes, `updateThemeMode` toggles the `.dark` class and sets the `data-theme` attribute on the `<html>` element.
+Every time the preference changes, `updateThemeMode` toggles the `.dark` class and sets the `data-theme` attribute and the `color-scheme` style on the `<html>` element, so scrollbars and native controls match the theme.
 
 ### TailwindCSS resolves the variant
 
@@ -262,6 +262,7 @@ export class ZardDarkMode {
   private updateThemeMode(isDarkMode: boolean, themeMode: EDarkModes): void {
     const html = this.document.documentElement;
     html.classList.toggle('dark', isDarkMode);
+    html.style.colorScheme = isDarkMode ? EDarkModes.DARK : EDarkModes.LIGHT;
     html.setAttribute('data-theme', themeMode);
   }
 
@@ -299,7 +300,7 @@ export * from './dark-mode';
 
 ### Prevent the flash of incorrect theme
 
-Add this script immediately before </head>. It runs before Angular bootstraps, reads localStorage.theme, falls back to prefers-color-scheme when the value is system or missing, and applies .dark and data-theme to the html element — so the first paint already uses the right theme.
+Add this script immediately before </head>. It runs before Angular bootstraps, reads localStorage.theme, falls back to prefers-color-scheme when the value is system or missing, and applies .dark, color-scheme and data-theme to the html element — so the first paint already uses the right theme.
 
 **src/index.html**
 
@@ -322,8 +323,8 @@ Add this script immediately before </head>. It runs before Angular bootstraps, r
 
           const isSystem = theme === 'system' || !('theme' in localStorage);
           const isDark = theme === 'dark' || (isSystem && prefersDark);
-          html.classList.add('scheme-light-dark');
           html.classList.toggle('dark', isDark);
+          html.style.colorScheme = isDark ? 'dark' : 'light';
           html.setAttribute('data-theme', theme ?? 'system');
         } catch (_) {}
       })();

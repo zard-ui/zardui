@@ -106,6 +106,7 @@ export class DesignApplier {
 
     documentElement.removeAttribute(DESIGN_PENDING_ATTRIBUTE);
     documentElement.classList.toggle('dark', dark);
+    documentElement.style.colorScheme = dark ? 'dark' : 'light';
     this.applyBodyClasses(design, dark);
     this.applyTheme(design, custom);
     this.applyFonts(design);

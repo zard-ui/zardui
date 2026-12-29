@@ -158,6 +158,7 @@ export class ZardDarkMode {
   private updateThemeMode(isDarkMode: boolean, themeMode: EDarkModes): void {
     const html = this.document.documentElement;
     html.classList.toggle('dark', isDarkMode);
+    html.style.colorScheme = isDarkMode ? EDarkModes.DARK : EDarkModes.LIGHT;
     html.setAttribute('data-theme', themeMode);
   }
 
