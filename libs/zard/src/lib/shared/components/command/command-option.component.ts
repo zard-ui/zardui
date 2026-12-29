@@ -3,6 +3,7 @@ import {
   ChangeDetectionStrategy,
   Component,
   computed,
+  DOCUMENT,
   effect,
   ElementRef,
   inject,
@@ -58,6 +59,7 @@ import { mergeClasses } from '@/shared/utils/merge-classes';
 })
 export class ZardCommandOptionComponent {
   private readonly elementRef = inject(ElementRef);
+  private readonly document = inject(DOCUMENT);
   private readonly parentCommandComponent = inject(ZardCommand, { optional: true });
 
   readonly zValue = input.required<unknown>();
@@ -146,6 +148,7 @@ export class ZardCommandOptionComponent {
    * input while navigating, so typing keeps filtering the list.
    */
   scrollIntoView() {
-    this.elementRef.nativeElement.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    const reducedMotion = this.document.defaultView?.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
+    this.elementRef.nativeElement.scrollIntoView({ behavior: reducedMotion ? 'instant' : 'smooth', block: 'nearest' });
   }
 }

@@ -29,6 +29,8 @@ import {
 } from '@/shared/components/carousel/carousel.variants';
 import { mergeClasses } from '@/shared/utils/merge-classes';
 
+const REDUCED_MOTION = '(prefers-reduced-motion: reduce)';
+
 @Component({
   selector: 'z-carousel',
   imports: [EmblaCarouselDirective, ZardButtonComponent, NgIcon],
@@ -132,11 +134,17 @@ export class ZardCarouselComponent {
   protected readonly canScrollNext = signal<boolean>(false);
   protected readonly scrollSnaps = signal<number[]>([]);
   protected readonly subscribeToEvents: EmblaEventType[] = ['init', 'select', 'reInit'];
-  protected readonly options: Signal<EmblaOptionsType> = computed(() => ({
-    ...this.zOptions(),
-    axis: this.zOrientation() === 'horizontal' ? 'x' : 'y',
-    direction: this.directionality.valueSignal(),
-  }));
+  protected readonly options: Signal<EmblaOptionsType> = computed(() => {
+    const { [REDUCED_MOTION]: reducedMotion, ...breakpoints } = this.zOptions().breakpoints ?? {};
+    return {
+      ...this.zOptions(),
+      // Embla moves without animating at a duration of 0, and follows a change of the media query itself.
+      // It merges the matching breakpoints in order, so this one comes last.
+      breakpoints: { ...breakpoints, [REDUCED_MOTION]: { duration: 0, ...reducedMotion } },
+      axis: this.zOrientation() === 'horizontal' ? 'x' : 'y',
+      direction: this.directionality.valueSignal(),
+    };
+  });
 
   protected readonly dots = computed(() => new Array<string>(this.scrollSnaps().length).fill('.'));
 
