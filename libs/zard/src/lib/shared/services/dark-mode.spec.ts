@@ -102,6 +102,20 @@ describe('ZardDarkMode - System Appearance Change Detection', () => {
     expect(darkModeService.themeMode()).toBe(EDarkModes.DARK);
   });
 
+  it('keeps the native color scheme on the applied theme, not on the system preference', () => {
+    const html = document.documentElement;
+    expect(html.style.colorScheme).toBe('light');
+
+    // The system stays light while the user picks dark.
+    darkModeService.toggleTheme(EDarkModes.DARK);
+    TestBed.tick();
+    expect(html.style.colorScheme).toBe('dark');
+
+    darkModeService.toggleTheme(EDarkModes.LIGHT);
+    TestBed.tick();
+    expect(html.style.colorScheme).toBe('light');
+  });
+
   it('initializes with system dark theme when no stored theme exists', () => {
     TestBed.resetTestingModule();
     mockMediaQueryList.matches = true;

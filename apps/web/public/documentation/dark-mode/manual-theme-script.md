@@ -17,8 +17,8 @@
 
           const isSystem = theme === 'system' || !('theme' in localStorage);
           const isDark = theme === 'dark' || (isSystem && prefersDark);
-          html.classList.add('scheme-light-dark');
           html.classList.toggle('dark', isDark);
+          html.style.colorScheme = isDark ? 'dark' : 'light';
           html.setAttribute('data-theme', theme ?? 'system');
         } catch (_) {}
       })();
