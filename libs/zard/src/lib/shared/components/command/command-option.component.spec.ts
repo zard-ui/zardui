@@ -75,7 +75,7 @@ describe('ZardCommandOptionComponent', () => {
 
     it.each([
       { reduced: false, behavior: 'smooth' },
-      { reduced: true, behavior: 'auto' },
+      { reduced: true, behavior: 'instant' },
     ])('should scroll with "$behavior" when reduced motion is $reduced', ({ reduced, behavior }) => {
       globalThis.matchMedia = ((query: string) => ({
         matches: reduced && query.includes('prefers-reduced-motion'),

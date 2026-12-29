@@ -149,6 +149,6 @@ export class ZardCommandOptionComponent {
    */
   scrollIntoView() {
     const reducedMotion = this.document.defaultView?.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
-    this.elementRef.nativeElement.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth', block: 'nearest' });
+    this.elementRef.nativeElement.scrollIntoView({ behavior: reducedMotion ? 'instant' : 'smooth', block: 'nearest' });
   }
 }

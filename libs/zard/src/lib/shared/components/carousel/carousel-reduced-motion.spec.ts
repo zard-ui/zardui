@@ -50,6 +50,12 @@ describe('ZardCarouselComponent reduced motion', () => {
     expect(await scrollDuration(matching, { breakpoints: { [WIDE]: { duration: 50 } } })).toBe(duration);
   });
 
+  it('wins over a breakpoint given after its own', async () => {
+    const zOptions = { breakpoints: { [REDUCED_MOTION]: {}, [WIDE]: { duration: 50 } } };
+
+    expect(await scrollDuration([WIDE, REDUCED_MOTION], zOptions)).toBe(0);
+  });
+
   it('lets the given options decide for reduced motion', async () => {
     const zOptions = { breakpoints: { [REDUCED_MOTION]: { duration: 10 } } };
 
