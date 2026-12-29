@@ -63,6 +63,8 @@ import {
 } from '@/shared/components/carousel/carousel.variants';
 import { mergeClasses } from '@/shared/utils/merge-classes';
 
+const REDUCED_MOTION = '(prefers-reduced-motion: reduce)';
+
 @Component({
   selector: 'z-carousel',
   imports: [EmblaCarouselDirective, ZardButtonComponent, NgIcon],
@@ -168,6 +170,11 @@ export class ZardCarouselComponent {
   protected readonly subscribeToEvents: EmblaEventType[] = ['init', 'select', 'reInit'];
   protected readonly options: Signal<EmblaOptionsType> = computed(() => ({
     ...this.zOptions(),
+    // Embla moves without animating at a duration of 0, and follows a change of the media query itself.
+    breakpoints: {
+      ...this.zOptions().breakpoints,
+      [REDUCED_MOTION]: { duration: 0, ...this.zOptions().breakpoints?.[REDUCED_MOTION] },
+    },
     axis: this.zOrientation() === 'horizontal' ? 'x' : 'y',
     direction: this.directionality.valueSignal(),
   }));
@@ -933,7 +940,7 @@ Slides with controls and swipe; use `#ref="zCarousel"` to call its methods.
 | Prop | Description | Type | Default |
 | --- | --- | --- | --- |
 | `[class]` | Custom CSS classes | `ClassValue` | `''` |
-| `[zOptions]` | Embla options; `axis` comes from `zOrientation` | `EmblaOptionsType` | `{loop: false}` |
+| `[zOptions]` | Embla options; `axis` comes from `zOrientation`, and slides change instantly, except after a swipe, under `prefers-reduced-motion` | `EmblaOptionsType` | `{loop: false}` |
 | `[zPlugins]` | Embla plugins, e.g. autoplay | `EmblaPluginType[]` | `[]` |
 | `[zOrientation]` | Scroll axis | `'horizontal' \| 'vertical'` | `'horizontal'` |
 | `[zControls]` | Navigation controls | `'button' \| 'dot' \| 'none'` | `'button'` |

@@ -29,6 +29,8 @@ import {
 } from '@/shared/components/carousel/carousel.variants';
 import { mergeClasses } from '@/shared/utils/merge-classes';
 
+const REDUCED_MOTION = '(prefers-reduced-motion: reduce)';
+
 @Component({
   selector: 'z-carousel',
   imports: [EmblaCarouselDirective, ZardButtonComponent, NgIcon],
@@ -134,6 +136,11 @@ export class ZardCarouselComponent {
   protected readonly subscribeToEvents: EmblaEventType[] = ['init', 'select', 'reInit'];
   protected readonly options: Signal<EmblaOptionsType> = computed(() => ({
     ...this.zOptions(),
+    // Embla moves without animating at a duration of 0, and follows a change of the media query itself.
+    breakpoints: {
+      ...this.zOptions().breakpoints,
+      [REDUCED_MOTION]: { duration: 0, ...this.zOptions().breakpoints?.[REDUCED_MOTION] },
+    },
     axis: this.zOrientation() === 'horizontal' ? 'x' : 'y',
     direction: this.directionality.valueSignal(),
   }));

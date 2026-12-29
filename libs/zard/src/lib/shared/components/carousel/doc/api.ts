@@ -8,7 +8,8 @@ export const CAROUSEL_API: ApiSection[] = [
       { name: '[class]', description: 'Custom CSS classes', type: 'ClassValue', default: "''" },
       {
         name: '[zOptions]',
-        description: 'Embla options; `axis` comes from `zOrientation`',
+        description:
+          'Embla options; `axis` comes from `zOrientation`, and slides change instantly, except after a swipe, under `prefers-reduced-motion`',
         type: 'EmblaOptionsType',
         default: '{loop: false}',
       },

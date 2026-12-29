@@ -66,6 +66,30 @@ describe('ZardCommandOptionComponent', () => {
     expect(optionElement.getAttribute('data-disabled')).toBe('true');
   });
 
+  describe('scrollIntoView', () => {
+    const originalMatchMedia = globalThis.matchMedia;
+
+    afterEach(() => {
+      globalThis.matchMedia = originalMatchMedia;
+    });
+
+    it.each([
+      { reduced: false, behavior: 'smooth' },
+      { reduced: true, behavior: 'auto' },
+    ])('should scroll with "$behavior" when reduced motion is $reduced', ({ reduced, behavior }) => {
+      globalThis.matchMedia = ((query: string) => ({
+        matches: reduced && query.includes('prefers-reduced-motion'),
+        media: query,
+      })) as unknown as typeof matchMedia;
+      const element = fixture.debugElement.query(By.directive(ZardCommandOptionComponent)).nativeElement as HTMLElement;
+      element.scrollIntoView = jest.fn();
+
+      component.scrollIntoView();
+
+      expect(element.scrollIntoView).toHaveBeenCalledWith({ behavior, block: 'nearest' });
+    });
+  });
+
   it('should apply selected state', () => {
     component.setSelected(true);
     fixture.detectChanges();
